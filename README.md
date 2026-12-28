@@ -47,6 +47,16 @@ The app opens in its own window using Edge on Windows, or Chrome, Chromium, Brav
 
 Copy that folder to move your progress to another computer.
 
+## Are the downloads safe?
+
+From the next release on, GitHub builds and tests the downloads straight from the code on this page, not on my computer. You can watch it happen in the **Actions** tab. Each release includes `SHA256SUMS.txt`, so you can check that your download wasn't changed.
+
+If you have the [GitHub CLI](https://cli.github.com), this proves a download was built from this code:
+
+```
+gh attestation verify MW4.Camo.Tracker.-.Windows.zip --repo RemedyCD/Rem-s-MW4-Camo-Tracker
+```
+
 ## Build it yourself
 
 You need Windows and Python 3. The Windows app is compiled with the C# compiler that comes with Windows.

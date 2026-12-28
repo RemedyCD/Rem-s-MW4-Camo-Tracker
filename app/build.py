@@ -1,6 +1,7 @@
 import io
 import os
 import subprocess
+import sys
 import tarfile
 import zipfile
 from pathlib import Path
@@ -54,12 +55,18 @@ def build_linux(files):
             archive.addfile(entry, io.BytesIO(data))
 
 
+TARGETS = {'windows': build_windows, 'linux': build_linux}
+
+
 def main():
+    chosen = sys.argv[1:] or list(TARGETS)
+    if not set(chosen) <= set(TARGETS):
+        sys.exit('Usage: python app/build.py [windows] [linux]')
     BUILD.mkdir(exist_ok=True)
     DIST.mkdir(exist_ok=True)
     files = page_files()
-    build_windows(files)
-    build_linux(files)
+    for name in chosen:
+        TARGETS[name](files)
     for path in sorted(DIST.iterdir()):
         print(f'{path.name}: {path.stat().st_size / 1e6:.1f} MB')
 
