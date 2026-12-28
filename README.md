@@ -1,24 +1,42 @@
 # MW4 Camo Tracker
 
-Track your camo challenges for every weapon in Call of Duty: Modern Warfare 4 (2026), across Multiplayer, DMZ and Warzone.
+This is a Claude coded application that tracks your camo challenges for every weapon in Modern Warfare 4 (2026), across Multiplayer, DMZ and Warzone.
+
+I used Claude Opus 5.6 to make this. I was tired of clicking on random websites to keep track of shit while I was grinding so I decided to make something that makes tracking camo progress easier. I found it to be pretty convenient so hopefully it helps you too!
+
+It's not perfect, I'm always open to criticism and requests to change/update things!
+
+**MAIN FEATURES**
 
 ![The tracker's home page](docs/home.png)
 
-- All 37 weapons with their Military, Special, Mastery and Prestige camos, plus War Spoils in DMZ
-- The unlock challenge for each camo, which changes with the mode you pick
-- Click a camo to color it in. Anything you needed to earn first is filled in too, and Undo takes it back
-- Mastery camos, and other camos such as BlackCell, CDL and events
-- Your progress stays on your own computer. No account needed
+- Track all 37 camo challenges including Military, Special, Prestige and Mastery camos for all classes. This also includes War Spoils in DMZ.
+  
+- Click on a camo to mark it as unlocked. You can unlock a lot of camos at once, say you max out military camos, you can just click on the 8th camo to unlock all military camos for that weapon without having to click on them one by one. You can do the same thing for Mastery, Prestige and Blackcell camos.
+
+- Can swap between Multiplayer, Warzone and DMZ special camo unlock requirements by clicking on the tabs in the top right.
+
+- Includes unlock conditions for mentioned camos as well as Event Camos, Black Cell Challenges and Secret hidden camo challenges. I also added stuff like promotional camos and P2W camos (CDL) if you're obsessed with collecting all camos in game like I am.
+
+- There's a percentage bar for all classes and extra camos which shows how close you are to completing all challenges within a class. When you click on a class, there are more in depth percentages that show off the amount of military, special and mastery camos have been completed.
+
+- Upon first installation, offers an option for a desktop shortcut so you can access it easily.
+
+- Works offline!... if you need that for some reason.
+
+- No account or sign in required because I hate that shit.
+
+And uhm duhhhh YEAH that's about it. more indepth stuff in the **Releases** Page
 
 ## Download
 
-Get the latest version from this project's **Releases** page.
+Download latest verison from **Releases**
 
-**Windows 10 or 11:** unzip it and open `MW4 Camo Tracker.exe`. The app isn't signed, so Windows may say it "protected your PC". Click **More info**, then **Run anyway**.
+**Windows 10 or 11:** unzip it and open `MW4 Camo Tracker.exe`. The app isn't signed, so Windows may say it "protected your PC". Click **More info**, then **Run anyway**. Working on how to stop the user from doing that.
 
-**Linux:** unpack it, right-click `mw4-camo-tracker` and choose **Run as a program**, or run `./mw4-camo-tracker` in a terminal. After the first run it is in your applications menu too. It should work on any desktop distro with Python 3.8 or newer and a web browser.
+**Linux:** unpack it, right-click `mw4-camo-tracker` and choose **Run as a program**, or run `./mw4-camo-tracker` in a terminal. After first run, it'll be in your applications. It should work on any desktop distro with Python 3.8 or newer and a web browser.
 
-The app opens in its own window using Edge on Windows, or Chrome, Chromium, Brave, Edge or Vivaldi on Linux. With other browsers it opens in a normal tab. It works without internet. The welcome screen can add a desktop shortcut; keep the app in the same place afterwards so the shortcut still works.
+The app opens in its own window using Edge on Windows, or Chrome, Chromium, Brave, and Edge. Vivaldi on Linux.  The welcome screen can add a desktop shortcut; keep the app in the same place afterwards so the shortcut still works. (Working on changing this)
 
 ## Where progress is saved
 
@@ -31,8 +49,7 @@ Copy that folder to move your progress to another computer.
 
 ## Build it yourself
 
-You need Windows and Python 3. The Windows app is compiled with the C# compiler that comes with Windows, so there is nothing else to install.
-
+You need Windows and Python 3. The Windows app is compiled with the C# compiler that comes with Windows.
 ```
 python app/build.py
 python app/test.py exe
