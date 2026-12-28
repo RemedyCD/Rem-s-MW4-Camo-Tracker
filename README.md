@@ -1,12 +1,12 @@
 # MW4 Camo Tracker
 
-hi everyone! over the past couple of days ive been messing with Claude Opus 5.6 and made a manual camo tracker for MW4. It's a Claude coded application that tracks your camo challenges for every weapon in Modern Warfare 4 (2026), across Multiplayer, DMZ and Warzone.
+This is a a Claude coded application made using Opus 5.6 that tracks your camo challenges for every weapon in Modern Warfare 4 (2026), across Multiplayer, DMZ and Warzone.
 
 **DISCLAIMER: THIS IS NOT AN AUTOMATIC CAMO TRACKER. IT DOES NOT CONNECT TO MW4** and it doesn't track camos in real time. It is meant to act as an alternative to the camo tracking websites some people use.
 
 [![Me going through the menus, sped up](docs/preview.webp)](docs/demo.mp4)
 
-^ thats me going through the menu :3 (sped up). **[Click here for the full video](docs/demo.mp4)**
+^ me going through the menu **[Click here for the full video](docs/demo.mp4)**
 
 ## Why I made this
 
