@@ -18,6 +18,12 @@
   <div class="seg" id="modes" role="group" aria-label="Game mode"></div>
 </header>
 <main id="app"></main>
+<div class="band tools" id="tools" hidden>
+  <button id="install" hidden>Install as an app</button>
+  <button id="save-backup">Save a backup</button>
+  <button id="load-backup">Load a backup</button>
+  <input type="file" id="backup-file" accept=".json,application/json" hidden>
+</div>
 <footer class="band"><p>Season 1 Reloaded update, checked in game December 24th, 2026. Camos are from Boss Services, gun images are from me. All assets and game art belong to Activision.</p></footer>
 <dialog id="welcome" aria-labelledby="welcome-title">
   <form method="dialog">
@@ -27,6 +33,7 @@
       <li>Click a camo when you earn it. Anything you needed first is filled in too. Click it again to grey it out.</li>
       <li>Switch between Multiplayer, DMZ and Warzone at the top. Your progress saves by itself.</li>
     </ul>
+    <p id="browser-note" hidden>Your progress is kept in this browser. Clearing its site data erases it, so save a backup now and then.</p>
     <label id="shortcut-option" hidden><input type="checkbox" id="shortcut"> Add a shortcut to my desktop</label>
     <p id="shortcut-problem" role="alert"></p>
     <button id="start">Get started</button>
@@ -37,6 +44,7 @@
 <script src="pictures.js"></script>
 <script src="storage.js"></script>
 <script src="app.js"></script>
+<script src="backup.js"></script>
 <script src="welcome.js"></script>
 </body>
 </html>

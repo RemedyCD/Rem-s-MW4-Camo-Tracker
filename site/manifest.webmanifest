@@ -1,0 +1,15 @@
+{
+  "name": "MW4 Camo Tracker",
+  "short_name": "Camo Tracker",
+  "description": "Track Modern Warfare 4 camo challenges in Multiplayer, DMZ and Warzone.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070707",
+  "theme_color": "#070707",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -28,6 +28,14 @@ It's not perfect, I'm always open to criticism and requests to change/update thi
 
 And uhm duhhhh YEAH that's about it. more indepth stuff in the **Releases** Page
 
+## Use it in your browser
+
+**[Open the tracker](https://remedycd.github.io/Rem-s-MW4-Camo-Tracker/)**. There's nothing to download, and it works on Windows, Linux, Mac and phones.
+
+In Chrome or Edge you can click **Install as an app** at the bottom of the home page to get your own window and icon. Once it's installed, it works offline too.
+
+Your progress is kept in that browser, so clearing its site data erases it. Use **Save a backup** and **Load a backup** at the bottom of the home page to keep it safe, or to move it between the website and the app.
+
 ## Download
 
 Download latest verison from **Releases**
@@ -44,6 +52,7 @@ The app opens in its own window using Edge on Windows, or Chrome, Chromium, Brav
 |---|---|
 | Windows | `Saved Games\MW4 Camo Tracker` in your user folder |
 | Linux | `~/.local/share/mw4-camo-tracker` |
+| Website | In your browser |
 
 Copy that folder to move your progress to another computer.
 

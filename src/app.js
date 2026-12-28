@@ -395,6 +395,7 @@ function render() {
   pictures.load(view, otherTab);
   const focused = document.activeElement?.id;
   document.body.dataset.scheme = mode;
+  $('tools').hidden = view !== 'home' || !storage.canBackup;
   $('modes').innerHTML = tabs(MODES, mode, 'mode');
   $('app').innerHTML = view === 'home' ? homeView() : view === 'other' ? otherView() : classView(view);
   paint();

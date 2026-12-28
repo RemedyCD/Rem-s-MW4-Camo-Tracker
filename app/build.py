@@ -1,5 +1,8 @@
+import hashlib
 import io
+import json
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -55,20 +58,56 @@ def build_linux(files):
             archive.addfile(entry, io.BytesIO(data))
 
 
-TARGETS = {'windows': build_windows, 'linux': build_linux}
+def fingerprint(contents):
+    digest = hashlib.sha256()
+    for name in sorted(contents):
+        digest.update(name.encode() + hashlib.sha256(contents[name]).digest())
+    return digest.hexdigest()[:12]
+
+
+def build_website(files):
+    contents = {name: path.read_bytes() for name, path in files.items()}
+    contents.update((path.name, path.read_bytes()) for path in sorted((ROOT / 'site').iterdir()))
+    worker = contents.pop('service-worker.js').decode()
+    page = contents['index.html'].decode()
+    for old, new in (('</title>\n', '</title>\n<meta name="description" content="Track every Modern Warfare 4 camo challenge in Multiplayer, DMZ and Warzone.">\n'
+                      '<meta name="theme-color" content="#070707">\n<link rel="manifest" href="manifest.webmanifest">\n'
+                      '<link rel="apple-touch-icon" href="icon-192.png">\n'),
+                     ('<script src="welcome.js">', '<script src="install.js"></script>\n<script src="welcome.js">')):
+        assert page.count(old) == 1
+        page = page.replace(old, new)
+    contents['index.html'] = page.encode()
+    pictures = {name: data for name, data in contents.items() if name.startswith('pics/')}
+    rest = {name: data for name, data in contents.items() if name not in pictures}
+    for mark, value in (('__PAGE_VERSION__', fingerprint({**rest, 'service-worker.js': worker.encode()})),
+                        ('__PICTURE_VERSION__', fingerprint(pictures)),
+                        ('__PAGE_FILES__', json.dumps(['./', *sorted(rest)])),
+                        ('__PICTURES__', json.dumps(sorted(pictures)))):
+        worker = worker.replace(mark, value)
+    contents['service-worker.js'] = worker.encode()
+    folder = DIST / 'website'
+    shutil.rmtree(folder, ignore_errors=True)
+    for name, data in contents.items():
+        path = folder / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+
+
+TARGETS = {'windows': build_windows, 'linux': build_linux, 'website': build_website}
 
 
 def main():
     chosen = sys.argv[1:] or list(TARGETS)
     if not set(chosen) <= set(TARGETS):
-        sys.exit('Usage: python app/build.py [windows] [linux]')
+        sys.exit('Usage: python app/build.py [windows] [linux] [website]')
     BUILD.mkdir(exist_ok=True)
     DIST.mkdir(exist_ok=True)
     files = page_files()
     for name in chosen:
         TARGETS[name](files)
     for path in sorted(DIST.iterdir()):
-        print(f'{path.name}: {path.stat().st_size / 1e6:.1f} MB')
+        if path.is_file():
+            print(f'{path.name}: {path.stat().st_size / 1e6:.1f} MB')
 
 
 if __name__ == '__main__':

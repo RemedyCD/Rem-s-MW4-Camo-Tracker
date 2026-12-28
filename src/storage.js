@@ -1,5 +1,6 @@
 const storage = {
   active: 0,
+  canBackup: true,
 
   async load() {
     const response = await fetch('data');

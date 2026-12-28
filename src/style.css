@@ -932,3 +932,27 @@ header>div:first-child {
     row-gap: 30px;
   }
 }
+
+.tools:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tools button:not([hidden]) {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--line);
+  background: #0c0c0c;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.tools button:hover {
+  border-color: var(--ac);
+}
+
+#browser-note {
+  margin-bottom: 14px;
+  color: #cfccc0;
+}

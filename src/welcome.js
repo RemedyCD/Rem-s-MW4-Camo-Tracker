@@ -1,6 +1,7 @@
 function showWelcome(docs) {
   if (storage.getSetting('welcomed', docs)) return;
   $('shortcut-option').hidden = !storage.addShortcut;
+  $('browser-note').hidden = !storage.browserOnly;
   $('welcome').showModal();
   $('start').focus();
 }
