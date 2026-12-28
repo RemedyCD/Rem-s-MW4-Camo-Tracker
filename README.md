@@ -80,7 +80,7 @@ I hope the pictures I've included clearly convey what the tracker does!
 
 ## Don't want to install an EXE?
 
-Totally fair, some people are against installing EXEs on their computer, so I made an alternative option. **[Open the tracker in your browser](https://remedycd.github.io/Rem-s-MW4-Camo-Tracker/)**. Nothing to download, and it's the exact same tracker. Works on Windows, Linux, Mac and phones.
+Totally fair, some people are against installing EXEs on their computer, so I made an alternative option. **[Open the tracker in your browser](https://remedycd.github.io/Rem-s-MW4-Camo-Tracker/)**. Works on Windows, Linux, Mac and phones.
 
 In Chrome or Edge you can click **Install as an app** at the bottom of the home page if you want it in its own window. Once you do that it works offline too.
 
