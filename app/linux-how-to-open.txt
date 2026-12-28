@@ -1,0 +1,12 @@
+MW4 Camo Tracker for Linux
+
+1. Put this folder where you want to keep it.
+2. Right-click "mw4-camo-tracker" and choose "Run as a program".
+   If you don't see that choice, open a terminal in this folder and type:
+   ./mw4-camo-tracker
+
+After the first run it is also in your applications menu as "MW4 Camo Tracker".
+
+It needs Python 3.8 or newer, which most Linux desktops already have. It opens in its own window with Chrome,
+Chromium, Brave, Edge or Vivaldi, and in a normal tab with other browsers such as Firefox.
+Your progress is saved in ~/.local/share/mw4-camo-tracker

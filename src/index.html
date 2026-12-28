@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MW4 camo tracker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/saira-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scheme="m">
+<header class="band">
+  <div>
+    <h1><button id="title" data-go="home">MW4 camo tracker</button></h1>
+    <p id="save" class="dim" role="status"></p>
+  </div>
+  <div class="seg" id="modes" role="group" aria-label="Game mode"></div>
+</header>
+<main id="app"></main>
+<footer class="band"><p>Season 1 Reloaded update, checked in game December 24th, 2026. Camos are from Boss Services, gun images are from me. All assets and game art belong to Activision.</p></footer>
+<dialog id="welcome" aria-labelledby="welcome-title">
+  <form method="dialog">
+    <h2 id="welcome-title">Welcome</h2>
+    <ul>
+      <li>Pick a weapon class, then open a weapon to see its camos and how to unlock them.</li>
+      <li>Click a camo when you earn it. Anything you needed first is filled in too. Click it again to grey it out.</li>
+      <li>Switch between Multiplayer, DMZ and Warzone at the top. Your progress saves by itself.</li>
+    </ul>
+    <label id="shortcut-option" hidden><input type="checkbox" id="shortcut"> Add a shortcut to my desktop</label>
+    <p id="shortcut-problem" role="alert"></p>
+    <button id="start">Get started</button>
+  </form>
+</dialog>
+<div id="toast" role="status"><span></span><button id="undo">Undo</button></div>
+<script src="data.js"></script>
+<script src="pictures.js"></script>
+<script src="storage.js"></script>
+<script src="app.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>
